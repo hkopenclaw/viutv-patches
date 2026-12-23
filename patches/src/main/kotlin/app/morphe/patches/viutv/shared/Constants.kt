@@ -25,6 +25,11 @@ internal object Constants {
                 version = "2.17.0",
                 versionCode = 217000397,
                 minSdk = 24
+            ),
+            AppTarget(
+                version = "2.18.0",
+                versionCode = 218000435,
+                minSdk = 24
             )
         )
     )
