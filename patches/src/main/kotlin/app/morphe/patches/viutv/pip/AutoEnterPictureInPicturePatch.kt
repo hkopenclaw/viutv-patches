@@ -708,8 +708,8 @@ val autoEnterPictureInPicturePatch = bytecodePatch(
         // 再將呢個 view 記入 static morphePlayerView，等 Hook 6（另一個
         // class）入咗 PiP 嗰陣搵返佢去 resume。
         // Register 分析（已核實）：呢個 method 一共用 6 個 register，
-        // v4 = this，v0 借嚟裝 activity；call 完 helper 就唔再用 v0。
-        // sput-object 嗰句用 v4（this），唔掂 v0，唔會同上面嗰段衝突。
+        // v5 = this，v0 借嚟裝 activity；call 完 helper 就唔再用 v0。
+        // sput-object 嗰句用 v5（this），唔掂 v0，唔會同上面嗰段衝突。
         ReactJWPlayerViewOnPlayFingerprint.method.apply {
             val playingIndex = indexOfFirstInstructionOrThrow(
                 methodCall(
@@ -720,13 +720,13 @@ val autoEnterPictureInPicturePatch = bytecodePatch(
             addInstructionsWithLabels(
                 playingIndex + 1,
                 """
-                    iget-object v0, v4, Lcom/viutv/ReactJWPlayerView;->reactContext:Lcom/facebook/react/bridge/ReactContext;
+                    iget-object v0, v5, Lcom/viutv/ReactJWPlayerView;->reactContext:Lcom/facebook/react/bridge/ReactContext;
                     invoke-virtual {v0}, Lcom/facebook/react/bridge/ReactContext;->getCurrentActivity()Landroid/app/Activity;
                     move-result-object v0
                     if-eqz v0, :pip_done
-                    invoke-virtual {v4, v0}, Lcom/viutv/ReactJWPlayerView;->morpheUpdatePipParams(Landroid/app/Activity;)V
+                    invoke-virtual {v5, v0}, Lcom/viutv/ReactJWPlayerView;->morpheUpdatePipParams(Landroid/app/Activity;)V
                     :pip_done
-                    sput-object v4, Lcom/viutv/ReactJWPlayerView;->morphePlayerView:Lcom/viutv/ReactJWPlayerView;
+                    sput-object v5, Lcom/viutv/ReactJWPlayerView;->morphePlayerView:Lcom/viutv/ReactJWPlayerView;
                     nop
                 """
             )
